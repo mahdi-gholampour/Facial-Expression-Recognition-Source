@@ -1,14 +1,22 @@
 # Real-Time Facial Expression Recognition
 
-[![Offline verification](https://github.com/mahdi-gholampour/Facial-Expression-Recognition-Source/actions/workflows/offline-verification.yml/badge.svg?branch=main)](https://github.com/mahdi-gholampour/Facial-Expression-Recognition-Source/actions/workflows/offline-verification.yml)
+An undergraduate computer engineering research prototype for tracking faces across frames and stabilizing the classifier's visible-expression labels over time. It records when the model actually runs and when a track carries forward its last observation.
 
-![Engineering evidence overview](assets/engineering-overview.svg)
+## What the saved run verifies
 
-**Computer vision | Temporal stabilization | Undergraduate research prototype**
+The sanitized validator report covers **214 face observations on one track**, with **25 fresh inference events** and **three stabilized label changes**. It records zero switches on carried-forward rows, zero under-confirmed switches and zero invalid update rows.
 
-A Python application for visual facial-expression classification in local images, prerecorded videos and webcam streams. It combines an OpenCV DNN face detector with a pretrained Vision Transformer (ViT), per-face tracking, temporal smoothing and structured evaluation logs. The recovered October 23, 2026 revision corrects the EMA initialization and the label-switching observation unit; it does not retrain the classifier.
+| Observation type | Effect on the label |
+| --- | --- |
+| First valid fresh inference | Initializes the probability EMA and accepts the initial label. |
+| Later fresh inference | Updates the EMA. A new label needs three consecutive fresh confirmations. |
+| Carried-forward observation | Retains the prediction between scheduled inferences. It does not advance confirmation. |
 
-## Engineering contributions
+[Sanitized validator JSON](docs/real-video-validation.json) · [Verification record](docs/verification.md) · [Offline test output](docs/offline-test-results.txt)
+
+The video result is owner-recorded and concerns temporal invariants on one input. The public evidence provides aggregate counts and invariant results. It cannot support a reconstructed event timeline, an accuracy claim or any measurement of frame rate or compute savings. Work/Codex checked the aggregate and ran the offline tests.
+
+## Engineering design
 
 - Face detection using an SSD/Caffe model, per-face bounding boxes and IoU-based track association.
 - Face-crop expansion and CLAHE luminance preprocessing.
@@ -22,7 +30,7 @@ The pretrained classifier is `mo-thecreator/vit-Facial-Expression-Recognition`. 
 ## Architecture
 
 ```mermaid
-flowchart LR
+flowchart TD
     A[Authorized local input] --> B[OpenCV face detection and tracking]
     B --> C[Crop and CLAHE]
     C --> D[Scheduled batch ViT inference]
@@ -104,3 +112,7 @@ The row ratio is not classification accuracy, frames per second or measured late
 ## Local verification shortcut
 
 Run `make verify` after installing the dependencies described above. The overview summarizes recorded evidence; it does not certify new execution or production readiness.
+
+## Project history and contribution
+
+This was Mohammad Mahdi Gholampour's undergraduate capstone. The public edition recovers the October 23, 2026 revision, which corrects EMA initialization and the observation unit used for switching labels. The upstream ViT classifier and detector assets are separate from the capstone and are required locally for inference. Public-source packaging and Work/Codex checks are later portfolio work. The historic media, unpublished manuscript and model files are excluded. The labels describe the classifier's visible-expression categories.
