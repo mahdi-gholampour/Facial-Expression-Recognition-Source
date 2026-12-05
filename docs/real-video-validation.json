@@ -1,0 +1,16 @@
+{
+  "date": "2026-12-03",
+  "evidence": "Owner-provided terminal output; not independently replayed in the review environment.",
+  "rows": 214,
+  "distinct_face_ids": 1,
+  "inference_updates": 25,
+  "inference_update_ratio_rows_percent": 11.68,
+  "stabilized_switches": 3,
+  "switches_without_fresh_inference": [],
+  "underconfirmed_switches": [],
+  "invalid_update_rows": [],
+  "required_consecutive_inference_updates": 3,
+  "passed": true,
+  "issues": [],
+  "note": "Checks temporal invariants in the saved log; does not validate classification accuracy or prove generalization."
+}

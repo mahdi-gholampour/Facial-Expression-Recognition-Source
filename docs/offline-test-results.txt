@@ -1,0 +1,20 @@
+Python 3.13.5
+NumPy 2.3.5
+test_switch_on_carried_forward_frame_fails (test_run_validator.RunValidatorTests.test_switch_on_carried_forward_frame_fails) ... ok
+test_valid_run_passes_and_does_not_count_carried_frames (test_run_validator.RunValidatorTests.test_valid_run_passes_and_does_not_count_carried_frames) ... ok
+test_alpha_one_returns_current_vector (test_temporal_logic.EMAUpdateTests.test_alpha_one_returns_current_vector) ... ok
+test_first_inference_initializes_from_current_probabilities (test_temporal_logic.EMAUpdateTests.test_first_inference_initializes_from_current_probabilities) ... ok
+test_invalid_alpha_fails_loudly (test_temporal_logic.EMAUpdateTests.test_invalid_alpha_fails_loudly) ... ok
+test_subsequent_update_uses_standard_ema_formula (test_temporal_logic.EMAUpdateTests.test_subsequent_update_uses_standard_ema_formula) ... ok
+test_candidate_change_restarts_consecutive_count (test_temporal_logic.StabilizerTests.test_candidate_change_restarts_consecutive_count) ... ok
+test_carried_forward_frame_does_not_increment_counter (test_temporal_logic.StabilizerTests.test_carried_forward_frame_does_not_increment_counter) ... ok
+test_first_label_is_accepted_immediately (test_temporal_logic.StabilizerTests.test_first_label_is_accepted_immediately) ... ok
+test_missing_candidate_does_not_update_state (test_temporal_logic.StabilizerTests.test_missing_candidate_does_not_update_state) ... ok
+test_return_to_current_stable_label_resets_candidate (test_temporal_logic.StabilizerTests.test_return_to_current_stable_label_resets_candidate) ... ok
+test_switch_requires_three_new_inference_events (test_temporal_logic.StabilizerTests.test_switch_requires_three_new_inference_events) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.005s
+
+OK
+Python syntax check: PASS
