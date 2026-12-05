@@ -1,0 +1,46 @@
+# Local configuration and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+credentials.json
+secrets/
+# Python and local environments
+__pycache__/
+*.py[cod]
+.venv*/
+venv/
+.pytest_cache/
+.ipynb_checkpoints/
+*.egg-info/
+.DS_Store
+.idea/
+.vscode/
+# Third-party model assets and caches
+face_dnn/
+models/
+weights/
+checkpoints/
+.cache/
+*.caffemodel
+*.pt
+*.pth
+*.onnx
+*.safetensors
+# Private source media and generated logs
+alert_outputs/
+evaluation_outputs/
+data/
+datasets/
+outputs/
+*.mov
+*.mp4
+*.avi
+*.mkv
+*.jpg
+*.jpeg
+*.png
+*.webp
+*.csv
+*.log

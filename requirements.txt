@@ -1,0 +1,7 @@
+# Runtime dependencies inferred from original imports; versions not locked.
+numpy
+opencv-python
+torch
+Pillow
+transformers
+matplotlib
